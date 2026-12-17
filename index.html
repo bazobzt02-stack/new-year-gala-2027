@@ -13,7 +13,7 @@ body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .btn,.playlist-controls button,.submit-btn{box-sizing:border-box;min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-width:1px;border-style:solid;border-radius:10px}
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.page{width:min(calc(100% - 48px),640px);margin:20px auto;padding:24px 20px;border:1px solid #8fd8f2;border-radius:22px;background:linear-gradient(145deg,rgba(105,10,23,.96),rgba(35,5,12,.97));box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f215;text-align:center;position:relative;z-index:2;animation:cardGlow 7s ease-in-out infinite}
+.page{width:min(calc(100% - 48px),640px);margin:20px auto;padding:24px 20px;border:1px solid #8fd8f2;border-radius:22px;background:linear-gradient(145deg,rgba(8,42,73,.96),rgba(4,16,31,.97));box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f215;text-align:center;position:relative;z-index:2;animation:cardGlow 7s ease-in-out infinite}
 @keyframes cardGlow{0%,100%{box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f215,0 0 10px #b9edff15}50%{box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f225,0 0 24px #b9edff35}}
 .top-line{width:90px;height:2px;background:#b9e8fa;margin:0 auto 18px}
 .eyebrow{color:#c7efff;letter-spacing:4px;font-size:12px}
@@ -31,23 +31,23 @@ h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7
 .section-title{color:#c7efff;font-size:22px;margin:25px 0 14px}
 .gold-line{width:65px;height:1px;background:#9bdff4;margin:0 auto 17px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.btn{padding:10px 8px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:13px;transition:.2s}
+.btn{padding:10px 8px;border-color:#b9e8fa;color:#eaf7ff;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:13px;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .btn.gold{background:linear-gradient(135deg,#c5efff,#648fae);color:#082a49;border-color:#d8f5ff}
 .btn.full{grid-column:1/-1}
 .music-status{color:#bfeaff;font-size:11px;min-height:18px;margin-top:7px}
 .playlist-box{max-width:490px;margin:10px auto 20px;padding:13px;border:1px solid #78b9d5;border-radius:14px;background:#061c3288}
-.playlist-box select{width:100%;padding:10px;border:1px solid #78b9d5;border-radius:9px;background:#fff8e9;color:#351018}
+.playlist-box select{width:100%;padding:10px;border:1px solid #78b9d5;border-radius:9px;background:#f2fbff;color:#082a49}
 .playlist-controls{display:flex;gap:7px;justify-content:center;margin-top:10px}
-.playlist-controls button{flex:1;min-width:0;padding:9px 5px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:11px}
-.playlist-box input[type=range]{width:100%;accent-color:#e8ca88;margin-top:9px}
+.playlist-controls button{flex:1;min-width:0;padding:9px 5px;border-color:#b9e8fa;color:#eaf7ff;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:11px}
+.playlist-box input[type=range]{width:100%;accent-color:#b9e8fa;margin-top:9px}
 .form-wrap{margin-top:23px;padding:19px;border:1px solid #6499b8;border-radius:15px;background:#061a2e88;text-align:left}
 .form-wrap h2{text-align:center;color:#d5f3ff;font-size:22px}
 .field{margin:12px 0}
 .field label{display:block;margin-bottom:6px;color:#c9ebfa;font-size:13px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #72abc9;background:#fff9ee;color:#351018;outline:none;font-size:14px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #72abc9;background:#f2fbff;color:#082a49;outline:none;font-size:14px}
 .field textarea{min-height:65px;resize:vertical}
-.submit-btn{width:100%;padding:11px;border-color:#d8f5ff;background:linear-gradient(135deg,#f1d69b,#648fae);color:#082a49;font-weight:bold;font-size:15px}
+.submit-btn{width:100%;padding:11px;border-color:#d8f5ff;background:linear-gradient(135deg,#c5efff,#648fae);color:#082a49;font-weight:bold;font-size:15px}
 .submit-btn:disabled{opacity:.6;cursor:wait}
 .message{text-align:center;margin-top:11px;font-size:13px;line-height:1.5}
 .footer{color:#a9d8ec;font-size:12px;margin-top:24px;line-height:1.8}
@@ -189,7 +189,6 @@ h1{font-size:28px}.year{font-size:13px;letter-spacing:3px}.intro{font-size:11px}
     <div class="program-item"><strong>20:00</strong><span>Баярын зоог</span></div>
     <div class="program-item"><strong>21:00</strong><span>Хөгжөөнт тоглоом, бүжиг</span></div>
     <div class="program-item"><strong>23:00</strong><span>GALA NIGHT</span></div>
-    <div class="program-item"><strong>23:00</strong><span>GALA NIGHT</span></div>
     <button class="btn gold close-btn" onclick="closeProgram()">ХААХ</button>
   </div>
 </div>
@@ -328,7 +327,9 @@ function submitForm(e){
 
 /* Цас будрах, өнгөт гэрлүүд */
 (function(){
-  const canvas=document.getElementById("snowCanvas"),ctx=canvas.getContext("2d");
+  const canvas=document.getElementById("snowCanvas");
+  const ctx=canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  if(!canvas || !ctx) return;
   let w=0,h=0,flakes=[],lights=[];
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function resize(){
