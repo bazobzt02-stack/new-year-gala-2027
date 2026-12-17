@@ -3,64 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#790d19">
+<meta name="theme-color" content="#092b4c">
 <title>NEW YEAR GALA 2027</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#fff4dc;background:linear-gradient(125deg,#35050e,#790d19,#a72b36,#5b0917,#31050d);background-size:350% 350%;animation:bgMove 24s ease infinite;overflow-x:hidden}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#eaf7ff;background:linear-gradient(125deg,#061426,#092b4c,#0b5264,#073653,#04101f);background-size:350% 350%;animation:bgMove 24s ease infinite;overflow-x:hidden}
 @keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
 .btn,.playlist-controls button,.submit-btn{box-sizing:border-box;min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-width:1px;border-style:solid;border-radius:10px}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.page{width:min(calc(100% - 48px),640px);margin:20px auto;padding:24px 20px;border:1px solid #d6ae60;border-radius:22px;background:linear-gradient(145deg,rgba(105,10,23,.96),rgba(35,5,12,.97));box-shadow:0 15px 60px #0008,inset 0 0 35px #d6ae6015;text-align:center;position:relative;z-index:2;animation:cardGlow 7s ease-in-out infinite}
-@keyframes cardGlow{0%,100%{box-shadow:0 15px 60px #0008,inset 0 0 35px #d6ae6015,0 0 10px #f0d28a15}50%{box-shadow:0 15px 60px #0008,inset 0 0 35px #d6ae6025,0 0 24px #f0d28a35}}
-.top-line{width:90px;height:2px;background:#e5c078;margin:0 auto 18px}
-.eyebrow{color:#eacb88;letter-spacing:4px;font-size:12px}
-h1{color:#f5d58e;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7px;text-shadow:0 3px 15px #0008}
-.year{color:#fff0c7;font-size:20px;letter-spacing:7px}
-.ornament{display:inline-block;color:#e8c274;font-size:22px;margin:17px 0;animation:floatOrnament 4s ease-in-out infinite}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.page{width:min(calc(100% - 48px),640px);margin:20px auto;padding:24px 20px;border:1px solid #8fd8f2;border-radius:22px;background:linear-gradient(145deg,rgba(105,10,23,.96),rgba(35,5,12,.97));box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f215;text-align:center;position:relative;z-index:2;animation:cardGlow 7s ease-in-out infinite}
+@keyframes cardGlow{0%,100%{box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f215,0 0 10px #b9edff15}50%{box-shadow:0 15px 60px #0008,inset 0 0 35px #8fd8f225,0 0 24px #b9edff35}}
+.top-line{width:90px;height:2px;background:#b9e8fa;margin:0 auto 18px}
+.eyebrow{color:#c7efff;letter-spacing:4px;font-size:12px}
+h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7px;text-shadow:0 3px 15px #0008}
+.year{color:#e4f7ff;font-size:20px;letter-spacing:7px}
+.ornament{display:inline-block;color:#a9e4f7;font-size:22px;margin:17px 0;animation:floatOrnament 4s ease-in-out infinite}
 @keyframes floatOrnament{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
-.intro{max-width:520px;margin:0 auto;line-height:1.75;color:#f6e7d1;font-size:15px}
-.event-date{color:#f3d28b;font-size:19px;margin:18px 0 5px}
-.venue{color:#f5e8d1;font-size:15px}
+.intro{max-width:520px;margin:0 auto;line-height:1.75;color:#d9efff;font-size:15px}
+.event-date{color:#b9e8fa;font-size:19px;margin:18px 0 5px}
+.venue{color:#d9efff;font-size:15px}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:430px;margin:23px auto}
-.time-box{padding:12px 4px;border:1px solid #c9a45c;border-radius:11px;background:#25070d88}
-.time-box strong{display:block;font-size:26px;color:#f5d58e}
-.time-box span{display:block;font-size:10px;color:#f3dfb5;margin-top:5px}
-.section-title{color:#f4d48d;font-size:22px;margin:25px 0 14px}
-.gold-line{width:65px;height:1px;background:#d7b46b;margin:0 auto 17px}
+.time-box{padding:12px 4px;border:1px solid #78b9d5;border-radius:11px;background:#061c3288}
+.time-box strong{display:block;font-size:26px;color:#d5f3ff}
+.time-box span{display:block;font-size:10px;color:#c9ebfa;margin-top:5px}
+.section-title{color:#c7efff;font-size:22px;margin:25px 0 14px}
+.gold-line{width:65px;height:1px;background:#9bdff4;margin:0 auto 17px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.btn{padding:10px 8px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#9d2631,#650d19);font-weight:bold;font-size:13px;transition:.2s}
+.btn{padding:10px 8px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:13px;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.btn.gold{background:linear-gradient(135deg,#f2d69a,#bd8c3e);color:#451018;border-color:#f7e4b4}
+.btn.gold{background:linear-gradient(135deg,#c5efff,#648fae);color:#082a49;border-color:#d8f5ff}
 .btn.full{grid-column:1/-1}
-.music-status{color:#e9d29f;font-size:11px;min-height:18px;margin-top:7px}
-.playlist-box{max-width:490px;margin:10px auto 20px;padding:13px;border:1px solid #c9a45c;border-radius:14px;background:#25070d88}
-.playlist-box select{width:100%;padding:10px;border:1px solid #c9a45c;border-radius:9px;background:#fff8e9;color:#351018}
+.music-status{color:#bfeaff;font-size:11px;min-height:18px;margin-top:7px}
+.playlist-box{max-width:490px;margin:10px auto 20px;padding:13px;border:1px solid #78b9d5;border-radius:14px;background:#061c3288}
+.playlist-box select{width:100%;padding:10px;border:1px solid #78b9d5;border-radius:9px;background:#fff8e9;color:#351018}
 .playlist-controls{display:flex;gap:7px;justify-content:center;margin-top:10px}
-.playlist-controls button{flex:1;min-width:0;padding:9px 5px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#9d2631,#650d19);font-weight:bold;font-size:11px}
+.playlist-controls button{flex:1;min-width:0;padding:9px 5px;border-color:#e8ca88;color:#fff4d9;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:11px}
 .playlist-box input[type=range]{width:100%;accent-color:#e8ca88;margin-top:9px}
-.form-wrap{margin-top:23px;padding:19px;border:1px solid #b78b4c;border-radius:15px;background:#20060c88;text-align:left}
-.form-wrap h2{text-align:center;color:#f5d58e;font-size:22px}
+.form-wrap{margin-top:23px;padding:19px;border:1px solid #6499b8;border-radius:15px;background:#061a2e88;text-align:left}
+.form-wrap h2{text-align:center;color:#d5f3ff;font-size:22px}
 .field{margin:12px 0}
-.field label{display:block;margin-bottom:6px;color:#f4dcae;font-size:13px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #b88b52;background:#fff9ee;color:#351018;outline:none;font-size:14px}
+.field label{display:block;margin-bottom:6px;color:#c9ebfa;font-size:13px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #72abc9;background:#fff9ee;color:#351018;outline:none;font-size:14px}
 .field textarea{min-height:65px;resize:vertical}
-.submit-btn{width:100%;padding:11px;border-color:#f7e4b4;background:linear-gradient(135deg,#f1d69b,#bd8c3e);color:#451018;font-weight:bold;font-size:15px}
+.submit-btn{width:100%;padding:11px;border-color:#d8f5ff;background:linear-gradient(135deg,#f1d69b,#648fae);color:#082a49;font-weight:bold;font-size:15px}
 .submit-btn:disabled{opacity:.6;cursor:wait}
 .message{text-align:center;margin-top:11px;font-size:13px;line-height:1.5}
-.footer{color:#d9bd8b;font-size:12px;margin-top:24px;line-height:1.8}
-.modal{display:none;position:fixed;inset:0;z-index:20;background:#100207ef;padding:15px;align-items:center;justify-content:center}
+.footer{color:#a9d8ec;font-size:12px;margin-top:24px;line-height:1.8}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#020b16ef;padding:15px;align-items:center;justify-content:center}
 .modal.show{display:flex}
-.modal-content{width:min(100%,450px);max-height:85vh;overflow:auto;border:1px solid #d9b66c;border-radius:16px;padding:20px;background:linear-gradient(145deg,#790d19,#26070d);box-shadow:0 15px 50px #0009}
-.modal-content h2{color:#f4d48d;text-align:center;font-size:21px}
-.program-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #d3b16b55;line-height:1.5;font-size:14px}
-.program-item strong{color:#f5d58e;min-width:50px}
+.modal-content{width:min(100%,450px);max-height:85vh;overflow:auto;border:1px solid #9bdcf2;border-radius:16px;padding:20px;background:linear-gradient(145deg,#092b4c,#061b31);box-shadow:0 15px 50px #0009}
+.modal-content h2{color:#c7efff;text-align:center;font-size:21px}
+.program-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #78b9d555;line-height:1.5;font-size:14px}
+.program-item strong{color:#d5f3ff;min-width:50px}
 .close-btn{display:block;width:100%;margin-top:17px}
-.welcome{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle,#9c2631,#29060d 85%);text-align:center}
-.welcome-card{width:min(100%,430px);padding:28px 18px;border:1px solid #e3c27e;border-radius:20px;background:#3b0711dd;box-shadow:0 15px 60px #0009}
-.welcome-card h2{color:#f4d48d;font-size:30px}
+.welcome{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle,#0b5264,#061b31 85%);text-align:center}
+.welcome-card{width:min(100%,430px);padding:28px 18px;border:1px solid #b9e8fa;border-radius:20px;background:#082a49dd;box-shadow:0 15px 60px #0009}
+.welcome-card h2{color:#c7efff;font-size:30px}
 .welcome-card p{line-height:1.7;font-size:14px}
 .welcome-card button{margin-top:15px}
 .hidden{display:none!important}
@@ -94,8 +94,8 @@ h1{font-size:28px}.year{font-size:13px;letter-spacing:3px}.intro{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){body,.page,.ornament{animation:none!important}}
 .video-section{margin:24px auto;max-width:540px}
-.video-frame{width:100%;overflow:hidden;border:2px solid #d6ae60;border-radius:15px;background:#18040a;box-shadow:0 5px 25px #0008}
-.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#100207}
+.video-frame{width:100%;overflow:hidden;border:2px solid #8fd8f2;border-radius:15px;background:#041321;box-shadow:0 5px 25px #0008}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#020b16}
 </style>
 </head>
 <body>
@@ -150,7 +150,7 @@ h1{font-size:28px}.year{font-size:13px;letter-spacing:3px}.intro{font-size:11px}
       <button type="button" id="playerToggle" onclick="toggleMusic()">▶ ТОГЛУУЛАХ</button>
       <button type="button" onclick="nextTrack()">⏭ ДАРААГИЙН</button>
     </div>
-    <label for="volumeControl" style="display:block;margin-top:10px;color:#f4dcae;font-size:12px">🔊 Дууны чанга сул</label>
+    <label for="volumeControl" style="display:block;margin-top:10px;color:#c9ebfa;font-size:12px">🔊 Дууны чанга сул</label>
     <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.6" oninput="changeVolume(this.value)">
   </div>
   <audio id="galaMusic" preload="metadata" playsinline></audio>
@@ -292,16 +292,16 @@ function submitForm(e){
     note:document.getElementById("note").value.trim()
   };
   if(!data.name||!data.attendance){
-    msg.style.color="#ffb7a9";msg.textContent="Овог нэр болон ирэх эсэхээ бөглөнө үү.";return;
+    msg.style.color="#a9dfff";msg.textContent="Овог нэр болон ирэх эсэхээ бөглөнө үү.";return;
   }
   btn.disabled=true;btn.textContent="БҮРТГЭЖ БАЙНА...";
-  msg.style.color="#f5d58e";msg.textContent="Түр хүлээнэ үү...";
+  msg.style.color="#d5f3ff";msg.textContent="Түр хүлээнэ үү...";
   const finish=(message)=>{
-    msg.style.color="#b8f0bd";msg.textContent=message;
+    msg.style.color="#b9f2e6";msg.textContent=message;
     form.reset();updatePeople();btn.disabled=false;btn.textContent="✓ БҮРТГҮҮЛЭХ";
   };
   const fail=(message)=>{
-    msg.style.color="#ffb7a9";msg.textContent=message;
+    msg.style.color="#a9dfff";msg.textContent=message;
     btn.disabled=false;btn.textContent="✓ БҮРТГҮҮЛЭХ";
   };
 
@@ -335,15 +335,41 @@ function submitForm(e){
     const dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
     const mobile=w<=600;
-    flakes=Array.from({length:mobile?28:55},()=>({x:Math.random()*w,y:Math.random()*h,r:1.5+Math.random()*2.2,speed:0.35+Math.random()*0.7,drift:(Math.random()-0.5)*0.4,alpha:0.35+Math.random()*0.45}));
-    lights=Array.from({length:mobile?8:15},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*1.6,phase:Math.random()*Math.PI*2,color:["#f8df9b","#ffffff","#d94b55","#8fce9b"][Math.floor(Math.random()*4)]}));
+    flakes=Array.from({length:mobile?24:42},()=>({x:Math.random()*w,y:Math.random()*h,r:3+Math.random()*4,speed:0.35+Math.random()*0.7,drift:(Math.random()-0.5)*0.4,alpha:0.5+Math.random()*0.45,rotation:Math.random()*Math.PI,spin:(Math.random()-0.5)*0.012}));
+    lights=Array.from({length:mobile?8:15},()=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*1.6,phase:Math.random()*Math.PI*2,color:["#b9edff","#ffffff","#78c9e8","#d9f5ff"][Math.floor(Math.random()*4)]}));
+  }
+
+  function drawSnowflake(f){
+    ctx.save();
+    ctx.translate(f.x,f.y);
+    ctx.rotate(f.rotation);
+    ctx.strokeStyle="rgba(235,250,255,"+f.alpha+")";
+    ctx.lineWidth=Math.max(0.8,f.r*0.22);
+    ctx.lineCap="round";
+    ctx.shadowBlur=7;
+    ctx.shadowColor="rgba(150,220,255,0.65)";
+    for(let arm=0;arm<6;arm++){
+      ctx.save();
+      ctx.rotate(arm*Math.PI/3);
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(0,-f.r*2.2);
+      ctx.moveTo(0,-f.r*1.05);
+      ctx.lineTo(-f.r*0.62,-f.r*1.62);
+      ctx.moveTo(0,-f.r*1.05);
+      ctx.lineTo(f.r*0.62,-f.r*1.62);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
   }
   function animate(time){
     ctx.clearRect(0,0,w,h);
     flakes.forEach(f=>{
-      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(255,250,239,"+f.alpha+")";ctx.fill();
+      drawSnowflake(f);
       f.y+=f.speed;f.x+=f.drift+Math.sin(time/1500+f.y/90)*0.18;
-      if(f.y>h+4){f.y=-4;f.x=Math.random()*w;}if(f.x>w+4)f.x=-4;if(f.x<-4)f.x=w+4;
+      f.rotation+=f.spin;
+      if(f.y>h+8){f.y=-8;f.x=Math.random()*w;}if(f.x>w+8)f.x=-8;if(f.x<-8)f.x=w+8;
     });
     lights.forEach(light=>{
       const opacity=0.22+(Math.sin(time/750+light.phase)+1)*0.2;
