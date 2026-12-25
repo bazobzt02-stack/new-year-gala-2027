@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -88,6 +87,111 @@ h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7
 .welcome-card button{margin-top:15px}
 .hidden{display:none!important}
 
+
+/* ===== ГЭГЭЭН ҮДЭШ: даруухан алтлаг чимэглэл ===== */
+:root{
+ --gold:#d8b66a;
+ --gold-light:#f4dfaa;
+ --gold-soft:#b9944e;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,220,145,.22),transparent 44%),
+  radial-gradient(ellipse at 80% 45%,rgba(38,132,151,.22),transparent 48%),
+  linear-gradient(125deg,#123653,#185477,#267b8a,#155b78,#103653);
+}
+.page{
+ border:1px solid rgba(216,182,106,.82);
+ outline:1px solid rgba(244,223,170,.25);
+ outline-offset:5px;
+ box-shadow:
+  0 12px 38px #0008,
+  0 0 22px rgba(216,182,106,.10),
+  inset 0 0 25px rgba(216,182,106,.055);
+}
+.page:before,.page:after{
+ content:"❦";
+ position:absolute;
+ color:rgba(216,182,106,.68);
+ font-size:25px;
+ line-height:1;
+ pointer-events:none;
+}
+.page:before{top:12px;left:14px}
+.page:after{right:14px;bottom:12px;transform:rotate(180deg)}
+.top-line{
+ width:110px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--gold-light),var(--gold),transparent);
+ box-shadow:0 0 9px rgba(244,223,170,.35);
+}
+h1{
+ color:#f1dfb2;
+ text-shadow:0 0 7px rgba(244,223,170,.28),0 3px 15px #0009;
+}
+.year,.event-date,.section-title,.program-time{
+ color:var(--gold-light);
+}
+.eyebrow,.venue{color:#e7d7b2}
+.ornament{
+ color:var(--gold);
+ text-shadow:0 0 8px rgba(244,223,170,.35);
+ animation:floatOrnament 6s ease-in-out infinite;
+}
+.gold-line{
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ box-shadow:0 0 7px rgba(216,182,106,.24);
+}
+.time-box,.playlist-box,.form-wrap{
+ border-color:rgba(216,182,106,.52);
+}
+.time-box strong{color:var(--gold-light)}
+.time-box span,.field label{color:#e7d7b2}
+.btn,.playlist-controls button{
+ border-color:rgba(244,223,170,.62);
+ background:linear-gradient(135deg,#31536a,#102d49);
+}
+.btn.gold,.submit-btn{
+ color:#1e2630;
+ border-color:#f4dfaa;
+ background:linear-gradient(135deg,#f3dfae,#c6a35d);
+ box-shadow:0 2px 12px rgba(216,182,106,.16);
+}
+.video-frame{
+ border:1px solid rgba(216,182,106,.8);
+ box-shadow:0 5px 25px #0008,0 0 14px rgba(216,182,106,.12);
+}
+.modal-content,.welcome-card{
+ border-color:rgba(216,182,106,.78);
+}
+.modal-content h2,.welcome-card h2{color:var(--gold-light)}
+.program-item{border-color:rgba(216,182,106,.28)}
+.program-info strong{color:#f1dfb2}
+.footer{color:#d3c19a}
+
+/* Цөөн, зөөлөн анивчих од */
+.sparkle{
+ position:fixed;z-index:3;pointer-events:none;
+ color:rgba(244,223,170,.78);
+ font-size:12px;
+ text-shadow:0 0 8px rgba(244,223,170,.75);
+ animation:softTwinkle 5.5s ease-in-out infinite;
+}
+.sparkle.s1{top:13%;left:8%;animation-delay:.3s}
+.sparkle.s2{top:27%;right:7%;font-size:9px;animation-delay:2s}
+.sparkle.s3{bottom:18%;left:6%;font-size:10px;animation-delay:3.4s}
+.sparkle.s4{bottom:12%;right:9%;font-size:8px;animation-delay:1.2s}
+@keyframes softTwinkle{
+ 0%,100%{opacity:.18;transform:scale(.8)}
+ 50%{opacity:.9;transform:scale(1.18)}
+}
+@media(max-width:600px){
+ .page:before,.page:after{font-size:19px}
+ .sparkle{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sparkle,.ornament{animation:none!important}
+}
+
 @media(max-width:600px){
  .page{width:min(calc(100% - 24px),430px);max-width:430px;margin:10px auto;padding:17px 12px;border-radius:16px}
  .top-line{width:65px;margin-bottom:13px}
@@ -145,6 +249,26 @@ h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7
 }
 @media(prefers-reduced-motion:reduce){.ornament{animation:none!important}}
 </style>
+<style>
+
+/* ===== Илүү тод, цэвэрхэн баярын өнгө ===== */
+body{
+ background-color:#174b69;
+ background-image:
+  radial-gradient(ellipse at 50% 5%,rgba(255,225,165,.25),transparent 48%),
+  radial-gradient(ellipse at 12% 75%,rgba(49,139,158,.22),transparent 42%),
+  linear-gradient(135deg,#174365 0%,#1d6681 48%,#247c87 72%,#17496a 100%);
+}
+.page{
+ background:rgba(9,35,57,.78);
+ border-color:rgba(236,203,132,.92);
+ box-shadow:
+  0 12px 38px #06182766,
+  0 0 24px rgba(236,203,132,.16),
+  inset 0 0 28px rgba(236,203,132,.075);
+}
+
+</style>
 </head>
 
 <body>
@@ -158,6 +282,10 @@ h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7
 </div>
 
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
+ <span class="sparkle s1" aria-hidden="true">✦</span>
+ <span class="sparkle s2" aria-hidden="true">✧</span>
+ <span class="sparkle s3" aria-hidden="true">✦</span>
+ <span class="sparkle s4" aria-hidden="true">✧</span>
 
 <main class="page">
  <div class="top-line"></div>
@@ -181,7 +309,7 @@ h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7
   <div class="video-frame">
    <div id="youtubePlayer"></div>
   </div>
-  <div class="video-note">▶ Бичлэгийг үзэхийн тулд тоглуулах товчийг дарна уу.</div>
+  <div class="video-note">▶ Алтан баярын хээ, цасны хөдөлгөөнт бичлэгийг үзэхийн тулд тоглуулах товчийг дарна уу.</div>
  </div>
 
  <div class="section-title">БАЯР ЭХЛЭХЭД</div>
@@ -335,7 +463,7 @@ function onYouTubeIframeAPIReady(){
  youtubePlayer=new YT.Player("youtubePlayer",{
   width:"100%",
   height:"100%",
-  videoId:"wUetRRYFbSA",
+  videoId:"XwO09juirkY",
   playerVars:{
    playsinline:1,
    rel:0,
