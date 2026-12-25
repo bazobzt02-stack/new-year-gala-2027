@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -5,378 +6,811 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#092b4c">
 <title>ГЭГЭЭН ҮДЭШ 2027</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#eaf7ff;background:linear-gradient(125deg,#061426,#092b4c,#0b5264,#073653,#04101f);background-size:100% 100%;overflow-x:hidden}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.btn,.playlist-controls button,.submit-btn{box-sizing:border-box;min-height:42px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;border-width:1px;border-style:solid;border-radius:10px}
-#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:block}
-.page{width:min(calc(100% - 48px),640px);margin:20px auto;padding:24px 20px;border:1px solid #8fd8f2;border-radius:22px;background:linear-gradient(145deg,rgba(8,42,73,.96),rgba(4,16,31,.97));box-shadow:0 12px 38px #0007,inset 0 0 24px #8fd8f210;text-align:center;position:relative;z-index:2}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,"Times New Roman",serif;
+ color:#eaf7ff;
+ background:linear-gradient(125deg,#061426,#092b4c,#0b5264,#073653,#04101f);
+ overflow-x:hidden
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#snowCanvas{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:4
+}
+.page{
+ width:min(calc(100% - 48px),640px);
+ margin:20px auto;padding:24px 20px;
+ border:1px solid #8fd8f2;border-radius:22px;
+ background:linear-gradient(145deg,rgba(8,42,73,.96),rgba(4,16,31,.97));
+ box-shadow:0 12px 38px #0007,inset 0 0 24px #8fd8f210;
+ text-align:center;position:relative;z-index:2
+}
 .top-line{width:90px;height:2px;background:#b9e8fa;margin:0 auto 18px}
 .eyebrow{color:#c7efff;letter-spacing:4px;font-size:12px}
-h1{color:#d5f3ff;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:15px 0 7px;text-shadow:0 3px 15px #0008}
+h1{
+ color:#d5f3ff;font-size:clamp(34px,7vw,56px);
+ line-height:1.05;margin:15px 0 7px;text-shadow:0 3px 15px #0008
+}
 .year{color:#e4f7ff;font-size:20px;letter-spacing:7px}
-.ornament{display:inline-block;color:#a9e4f7;font-size:22px;margin:17px 0;animation:floatOrnament 4s ease-in-out infinite}
-@keyframes floatOrnament{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
-.intro{max-width:520px;margin:0 auto;line-height:1.75;color:#d9efff;font-size:15px}
+.ornament{
+ display:inline-block;color:#a9e4f7;font-size:22px;margin:17px 0;
+ animation:floatOrnament 4s ease-in-out infinite
+}
+@keyframes floatOrnament{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-5px) rotate(2deg)}
+}
+.intro{
+ max-width:520px;margin:0 auto;line-height:1.75;
+ color:#d9efff;font-size:15px
+}
 .event-date{color:#b9e8fa;font-size:19px;margin:18px 0 5px}
 .venue{color:#d9efff;font-size:15px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:430px;margin:23px auto}
-.time-box{padding:12px 4px;border:1px solid #78b9d5;border-radius:11px;background:#061c3288}
+.countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:9px;max-width:430px;margin:23px auto
+}
+.time-box{
+ padding:12px 4px;border:1px solid #78b9d5;
+ border-radius:11px;background:#061c3288
+}
 .time-box strong{display:block;font-size:26px;color:#d5f3ff}
 .time-box span{display:block;font-size:10px;color:#c9ebfa;margin-top:5px}
 .section-title{color:#c7efff;font-size:22px;margin:25px 0 14px}
 .gold-line{width:65px;height:1px;background:#9bdff4;margin:0 auto 17px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.btn{padding:10px 8px;border-color:#b9e8fa;color:#eaf7ff;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:13px;transition:.2s}
+.btn,.playlist-controls button,.submit-btn{
+ min-height:42px;display:inline-flex;align-items:center;
+ justify-content:center;text-align:center;line-height:1.25;
+ border:1px solid #b9e8fa;border-radius:10px
+}
+.btn{
+ padding:10px 8px;color:#eaf7ff;
+ background:linear-gradient(135deg,#12627a,#0a3c60);
+ font-weight:bold;font-size:13px;transition:.2s
+}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.btn.gold{background:linear-gradient(135deg,#c5efff,#648fae);color:#082a49;border-color:#d8f5ff}
+.btn.gold{
+ background:linear-gradient(135deg,#c5efff,#648fae);
+ color:#082a49;border-color:#d8f5ff
+}
 .btn.full{grid-column:1/-1}
 .music-status{color:#bfeaff;font-size:11px;min-height:18px;margin-top:7px}
-.playlist-box{max-width:490px;margin:10px auto 20px;padding:13px;border:1px solid #78b9d5;border-radius:14px;background:#061c3288}
-.playlist-box select{width:100%;padding:10px;border:1px solid #78b9d5;border-radius:9px;background:#f2fbff;color:#082a49}
+.playlist-box{
+ max-width:490px;margin:10px auto 20px;padding:13px;
+ border:1px solid #78b9d5;border-radius:14px;background:#061c3288
+}
+.playlist-box select{
+ width:100%;padding:10px;border:1px solid #78b9d5;
+ border-radius:9px;background:#f2fbff;color:#082a49
+}
 .playlist-controls{display:flex;gap:7px;justify-content:center;margin-top:10px}
-.playlist-controls button{flex:1;min-width:0;padding:9px 5px;border-color:#b9e8fa;color:#eaf7ff;background:linear-gradient(135deg,#12627a,#0a3c60);font-weight:bold;font-size:11px}
-.playlist-box input[type=range]{width:100%;accent-color:#b9e8fa;margin-top:9px}
-.form-wrap{margin-top:23px;padding:19px;border:1px solid #6499b8;border-radius:15px;background:#061a2e88;text-align:left}
+.playlist-controls button{
+ flex:1;min-width:0;padding:9px 5px;color:#eaf7ff;
+ background:linear-gradient(135deg,#12627a,#0a3c60);
+ font-weight:bold;font-size:11px
+}
+.playlist-box input[type=range]{
+ width:100%;accent-color:#b9e8fa;margin-top:9px
+}
+.video-section{margin:24px auto;max-width:540px}
+.video-frame{
+ width:100%;overflow:hidden;border:2px solid #8fd8f2;
+ border-radius:15px;background:#041321;box-shadow:0 5px 25px #0008
+}
+.video-frame video{
+ display:block;width:100%;height:auto;aspect-ratio:16/9;
+ object-fit:contain;background:#020b16
+}
+.video-note{font-size:11px;color:#b9e8fa;margin-top:8px;line-height:1.5}
+.form-wrap{
+ margin-top:23px;padding:19px;border:1px solid #6499b8;
+ border-radius:15px;background:#061a2e88;text-align:left
+}
 .form-wrap h2{text-align:center;color:#d5f3ff;font-size:22px}
 .field{margin:12px 0}
 .field label{display:block;margin-bottom:6px;color:#c9ebfa;font-size:13px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #72abc9;background:#f2fbff;color:#082a49;outline:none;font-size:14px}
+.field input,.field select,.field textarea{
+ width:100%;padding:11px;border-radius:9px;
+ border:1px solid #72abc9;background:#f2fbff;color:#082a49;
+ outline:none;font-size:14px
+}
 .field textarea{min-height:65px;resize:vertical}
-.submit-btn{width:100%;padding:11px;border-color:#d8f5ff;background:linear-gradient(135deg,#c5efff,#648fae);color:#082a49;font-weight:bold;font-size:15px}
+.submit-btn{
+ width:100%;padding:11px;border-color:#d8f5ff;
+ background:linear-gradient(135deg,#c5efff,#648fae);
+ color:#082a49;font-weight:bold;font-size:15px
+}
 .submit-btn:disabled{opacity:.6;cursor:wait}
 .message{text-align:center;margin-top:11px;font-size:13px;line-height:1.5}
 .footer{color:#a9d8ec;font-size:12px;margin-top:24px;line-height:1.8}
-.modal{display:none;position:fixed;inset:0;z-index:20;background:#020b16ef;padding:15px;align-items:center;justify-content:center}
+
+/* Хөтөлбөрийн цонх */
+.modal{
+ display:none;position:fixed;inset:0;z-index:20;
+ background:#020b16ef;padding:15px;
+ align-items:center;justify-content:center
+}
 .modal.show{display:flex}
-.modal-content{width:min(100%,450px);max-height:85vh;overflow:auto;border:1px solid #9bdcf2;border-radius:16px;padding:20px;background:linear-gradient(145deg,#092b4c,#061b31);box-shadow:0 15px 50px #0009}
+.modal-content{
+ width:min(100%,480px);max-height:88vh;overflow:auto;
+ border:1px solid #9bdcf2;border-radius:16px;padding:20px;
+ background:linear-gradient(145deg,#092b4c,#061b31);
+ box-shadow:0 15px 50px #0009
+}
 .modal-content h2{color:#c7efff;text-align:center;font-size:21px}
-.program-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #78b9d555;line-height:1.5;font-size:14px}
-.program-item strong{color:#d5f3ff;min-width:50px}
+.program-list{display:flex;flex-direction:column;gap:10px}
+.program-item{
+ display:grid;grid-template-columns:94px 1fr;gap:12px;
+ padding:13px 11px;border:1px solid #78b9d555;
+ border-radius:11px;background:#0b3553a8;text-align:left
+}
+.program-time{
+ color:#b9e8fa;font-size:13px;font-weight:bold;
+ padding-top:2px;white-space:nowrap
+}
+.program-info strong{
+ display:block;color:#e0f6ff;font-size:13px;
+ line-height:1.4;margin-bottom:5px
+}
+.program-info p{
+ margin:0;color:#c4e1ef;font-size:12px;line-height:1.65
+}
 .close-btn{display:block;width:100%;margin-top:17px}
-.welcome{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle,#0b5264,#061b31 85%);text-align:center}
-.welcome-card{width:min(100%,430px);padding:28px 18px;border:1px solid #b9e8fa;border-radius:20px;background:#082a49dd;box-shadow:0 15px 60px #0009}
+
+/* Эхний нүүр */
+.welcome{
+ position:fixed;inset:0;z-index:30;display:flex;
+ align-items:center;justify-content:center;padding:18px;
+ background:radial-gradient(circle,#0b5264,#061b31 85%);
+ text-align:center
+}
+.welcome-card{
+ width:min(100%,430px);padding:28px 18px;
+ border:1px solid #b9e8fa;border-radius:20px;
+ background:#082a49dd;box-shadow:0 15px 60px #0009
+}
 .welcome-card h2{color:#c7efff;font-size:30px}
 .welcome-card p{line-height:1.7;font-size:14px}
 .welcome-card button{margin-top:15px}
 .hidden{display:none!important}
+
 @media(max-width:600px){
-.page{width:min(calc(100% - 24px),430px);max-width:430px;margin:10px auto;padding:17px 12px;border-radius:16px}
-.top-line{width:65px;margin-bottom:13px}.eyebrow{font-size:9px;letter-spacing:2.5px}
-h1{font-size:clamp(29px,8vw,35px);margin:11px 0 5px}.year{font-size:15px;letter-spacing:4px}
-.ornament{font-size:18px;margin:12px 0}.intro{font-size:12px;line-height:1.6}
-.event-date{font-size:16px;margin:14px 0 4px}.venue{font-size:12px}
-.section-title{font-size:18px;margin:19px 0 11px}.countdown{gap:5px;margin:16px auto}
-.time-box{padding:8px 2px;border-radius:8px}.time-box strong{font-size:20px}.time-box span{font-size:8px;margin-top:3px}
-.gold-line{margin-bottom:13px}.actions{gap:7px;margin:14px 0}
-.btn,.playlist-controls button,.submit-btn{min-height:38px;border-radius:9px}
-.btn{font-size:10px;padding:8px 5px}.music-status{font-size:10px}
-.playlist-box{padding:10px;margin:9px auto 16px}.playlist-box select{padding:8px;font-size:11px}
-.playlist-controls{gap:5px;margin-top:8px}.playlist-controls button{font-size:9px;padding:8px 3px}
-.playlist-box label{font-size:11px!important}.form-wrap{margin-top:17px;padding:12px 10px}
-.form-wrap h2{font-size:18px;margin:7px 0}.field{margin:9px 0}
-.field label{font-size:11px;margin-bottom:5px}.field input,.field select,.field textarea{padding:9px;font-size:12px}
-.field textarea{min-height:55px}.submit-btn{padding:9px;font-size:13px}
-.message{font-size:12px}.footer{font-size:10px;margin-top:17px}
-.welcome-card{padding:23px 15px}.welcome-card h2{font-size:26px}.welcome-card p{font-size:12px}
-.modal-content{padding:16px 12px}.modal-content h2{font-size:18px}.program-item{font-size:12px;gap:9px;padding:8px 0}
+ .page{
+  width:min(calc(100% - 24px),430px);max-width:430px;
+  margin:10px auto;padding:17px 12px;border-radius:16px
+ }
+ .top-line{width:65px;margin-bottom:13px}
+ .eyebrow{font-size:9px;letter-spacing:2.5px}
+ h1{font-size:clamp(29px,8vw,35px);margin:11px 0 5px}
+ .year{font-size:15px;letter-spacing:4px}
+ .ornament{font-size:18px;margin:12px 0}
+ .intro{font-size:12px;line-height:1.6}
+ .event-date{font-size:16px;margin:14px 0 4px}
+ .venue{font-size:12px}
+ .section-title{font-size:18px;margin:19px 0 11px}
+ .countdown{gap:5px;margin:16px auto}
+ .time-box{padding:8px 2px;border-radius:8px}
+ .time-box strong{font-size:20px}
+ .time-box span{font-size:8px;margin-top:3px}
+ .gold-line{margin-bottom:13px}
+ .actions{gap:7px;margin:14px 0}
+ .btn,.playlist-controls button,.submit-btn{min-height:38px;border-radius:9px}
+ .btn{font-size:10px;padding:8px 5px}
+ .music-status{font-size:10px}
+ .playlist-box{padding:10px;margin:9px auto 16px}
+ .playlist-box select{padding:8px;font-size:11px}
+ .playlist-controls{gap:5px;margin-top:8px}
+ .playlist-controls button{font-size:9px;padding:8px 3px}
+ .playlist-box label{font-size:11px!important}
+ .form-wrap{margin-top:17px;padding:12px 10px}
+ .form-wrap h2{font-size:18px;margin:7px 0}
+ .field{margin:9px 0}
+ .field label{font-size:11px;margin-bottom:5px}
+ .field input,.field select,.field textarea{padding:9px;font-size:12px}
+ .field textarea{min-height:55px}
+ .submit-btn{padding:9px;font-size:13px}
+ .message{font-size:12px}
+ .footer{font-size:10px;margin-top:17px}
+ .welcome-card{padding:23px 15px}
+ .welcome-card h2{font-size:26px}
+ .welcome-card p{font-size:12px}
+ .modal-content{padding:16px 12px}
+ .modal-content h2{font-size:18px}
+ .program-item{grid-template-columns:82px 1fr;gap:8px;padding:10px 8px}
+ .program-time{font-size:11px}
+ .program-info strong{font-size:11px}
+ .program-info p{font-size:11px}
 }
 @media(max-width:360px){
-.page{width:calc(100% - 16px);padding:14px 9px}
-h1{font-size:28px}.year{font-size:13px;letter-spacing:3px}.intro{font-size:11px}
-.time-box strong{font-size:18px}.time-box span{font-size:7px}
-.btn,.playlist-controls button,.submit-btn{min-height:36px}
-.btn{font-size:9px;padding:7px 3px}.playlist-controls button{font-size:8px}
+ .page{width:calc(100% - 16px);padding:14px 9px}
+ h1{font-size:28px}
+ .year{font-size:13px;letter-spacing:3px}
+ .intro{font-size:11px}
+ .time-box strong{font-size:18px}
+ .time-box span{font-size:7px}
+ .btn,.playlist-controls button,.submit-btn{min-height:36px}
+ .btn{font-size:9px;padding:7px 3px}
+ .playlist-controls button{font-size:8px}
 }
-@media(prefers-reduced-motion:reduce){body,.page,.ornament{animation:none!important}}
-.video-section{margin:24px auto;max-width:540px}
-.video-frame{width:100%;overflow:hidden;border:2px solid #8fd8f2;border-radius:15px;background:#041321;box-shadow:0 5px 25px #0008}
-.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#020b16}
+@media(prefers-reduced-motion:reduce){
+ .ornament{animation:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <div class="welcome" id="welcome">
-  <div class="welcome-card">
-    <h2>ГЭГЭЭН ҮДЭШ<br>2027</h2>
-    <div class="ornament">✦ ❄ ✦</div> <br>
-    <button class="btn gold" onclick="openInvitation()">✦ УРИЛГА НЭЭХ ✦</button>
-  </div>
+ <div class="welcome-card">
+  <h2>ГЭГЭЭН ҮДЭШ<br>2027</h2>
+  <div class="ornament">✦ ❄ ✦</div><br>
+  <button class="btn gold" onclick="openInvitation()">✦ УРИЛГА НЭЭХ ✦</button>
+ </div>
 </div>
+
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
 <main class="page">
-  <div class="top-line"></div>
-  <h1>ГЭГЭЭН ҮДЭШ</h1>
-  <div class="year">2027</div>
-  <div class="ornament">❄ ✦ ❄</div>
-  <p class="intro">Ажил үйлс арвин, ололт амжилтаар дүүрэн 2026 оноо талархалтайгаар үдэж, шинэ итгэл, шинэ зорилгыг тээн ирэх 2027 оноо угтах гэж байна.<strong>Төрийн үйлсэд мэдлэг, хүч хөдөлмөрөө зориулан, нэгэн жилийг мөр зэрэгцэн бүтээсэн эрхэм Таныг “ Гэгээн үдэш” шинэ жилийн хүндэтгэлийн үдэшлэгт хүрэлцэн ирэхийг урьж байна. </strong> хүрэлцэн ирэхийг урьж байна.</p>
-  <div class="event-date">2026.12.28 | 18:00</div>
-  <div class="venue">📍 Богд зочид буудал</div>
-  <div class="ornament">✦</div>
-  <div class="video-section">
-    <div class="gold-line"></div>
-    <div class="video-frame">
-  <video
+ <div class="top-line"></div>
+
+ <h1>ГЭГЭЭН ҮДЭШ</h1>
+ <div class="year">2027</div>
+ <div class="ornament">❄ ✦ ❄</div>
+
+ <p class="intro">
+  Ажил үйлс арвин, ололт амжилтаар дүүрэн 2026 оноо талархалтайгаар үдэж,
+  шинэ итгэл, шинэ зорилгыг тээн ирэх 2027 оноо угтах гэж байна.
+  <strong>Төрийн үйлсэд мэдлэг, хүч хөдөлмөрөө зориулан, нэгэн жилийг мөр зэрэгцэн бүтээсэн эрхэм Таныг “Гэгээн үдэш” шинэ жилийн хүндэтгэлийн үдэшлэгт хүрэлцэн ирэхийг урьж байна.</strong>
+ </p>
+
+ <div class="event-date">2026.12.28 | 18:00</div>
+ <div class="venue">📍 Богд зочид буудал</div>
+ <div class="ornament">✦</div>
+
+ <!-- Видео -->
+ <div class="video-section">
+  <div class="gold-line"></div>
+  <div class="video-frame">
+   <video
+    id="galaVideo"
     controls
     playsinline
+    webkit-playsinline
     preload="metadata"
-    style="display:block;width:100%;height:auto;min-height:200px;background:#000;"
-  >
-    <source
-      src="https://raw.githubusercontent.com/bazobzt02-stack/gala-music/main/1224_compressed_22MB.mp4"
-      type="video/mp4">
-  </video>
-</div>
+    poster=""
+   >
+    <source src="./1224_compressed_22MB.mp4" type="video/mp4">
+    Таны төхөөрөмж видео тоглуулах боломжгүй байна.
+   </video>
   </div>
-  <div class="section-title">БАЯР ЭХЛЭХЭД</div>
-  <div class="countdown">
-    <div class="time-box"><strong id="days">00</strong><span>ӨДӨР</span></div>
-    <div class="time-box"><strong id="hours">00</strong><span>ЦАГ</span></div>
-    <div class="time-box"><strong id="minutes">00</strong><span>МИНУТ</span></div>
-    <div class="time-box"><strong id="seconds">00</strong><span>СЕКУНД</span></div>
+  <div class="video-note">▶ Бичлэгийг үзэхийн тулд тоглуулах товчийг дарна уу.</div>
+ </div>
+
+ <div class="section-title">БАЯР ЭХЛЭХЭД</div>
+
+ <div class="countdown">
+  <div class="time-box"><strong id="days">00</strong><span>ӨДӨР</span></div>
+  <div class="time-box"><strong id="hours">00</strong><span>ЦАГ</span></div>
+  <div class="time-box"><strong id="minutes">00</strong><span>МИНУТ</span></div>
+  <div class="time-box"><strong id="seconds">00</strong><span>СЕКУНД</span></div>
+ </div>
+
+ <div class="gold-line"></div>
+
+ <div class="actions">
+  <button class="btn gold full" onclick="openProgram()">🎉 БАЯРЫН ХӨТӨЛБӨР</button>
+  <button class="btn" onclick="openMaps()">📍 GOOGLE MAPS</button>
+  <button class="btn" id="musicBtn" onclick="toggleMusic()">🎵 ХӨГЖИМ АСААХ</button>
+ </div>
+
+ <div class="music-status" id="musicStatus">Урилгаа нээгээд хөгжмөө сонсоорой.</div>
+
+ <div class="playlist-box">
+  <select id="trackSelect" aria-label="Дуу сонгох" onchange="selectTrack(this.value)"></select>
+
+  <div class="playlist-controls">
+   <button type="button" onclick="previousTrack()">⏮ ӨМНӨХ</button>
+   <button type="button" id="playerToggle" onclick="toggleMusic()">▶ ТОГЛУУЛАХ</button>
+   <button type="button" onclick="nextTrack()">⏭ ДАРААГИЙН</button>
   </div>
+
+  <label for="volumeControl" style="display:block;margin-top:10px;color:#c9ebfa;font-size:12px">🔊 Дууны чанга сул</label>
+  <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.6" oninput="changeVolume(this.value)">
+ </div>
+
+ <audio id="galaMusic" preload="none" playsinline></audio>
+
+ <!-- Ирцийн бүртгэл -->
+ <div class="form-wrap">
+  <h2>ИРЦИЙН БҮРТГЭЛ</h2>
   <div class="gold-line"></div>
-  <div class="actions">
-    <button class="btn gold full" onclick="openProgram()">🎉 БАЯРЫН ХӨТӨЛБӨР</button>
-    <button class="btn" onclick="openMaps()">📍 GOOGLE MAPS</button>
-    <button class="btn" id="musicBtn" onclick="toggleMusic()">🎵 ХӨГЖИМ АСААХ</button>
-  </div>
-  <div class="music-status" id="musicStatus">Урилгаа нээгээд хөгжмөө сонсоорой.</div>
-  <div class="playlist-box">
-    <select id="trackSelect" aria-label="Дуу сонгох" onchange="selectTrack(this.value)"></select>
-    <div class="playlist-controls">
-      <button type="button" onclick="previousTrack()">⏮ ӨМНӨХ</button>
-      <button type="button" id="playerToggle" onclick="toggleMusic()">▶ ТОГЛУУЛАХ</button>
-      <button type="button" onclick="nextTrack()">⏭ ДАРААГИЙН</button>
-    </div>
-    <label for="volumeControl" style="display:block;margin-top:10px;color:#c9ebfa;font-size:12px">🔊 Дууны чанга сул</label>
-    <input id="volumeControl" type="range" min="0" max="1" step="0.05" value="0.6" oninput="changeVolume(this.value)">
-  </div>
-  <audio id="galaMusic" preload="none" playsinline></audio>
-  <div class="form-wrap">
-    <h2>ИРЦИЙН БҮРТГЭЛ</h2>
-    <div class="gold-line"></div>
-    <form id="rsvpForm" onsubmit="submitForm(event)">
-      <div class="field"><label for="name">Овог, нэр *</label><input id="name" name="name" type="text" placeholder="Овог нэрээ бичнэ үү" required></div>
-      <div class="field"><label for="phone">Утасны дугаар</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Утасны дугаар"></div>
-      <div class="field">
-        <label for="attendance">Ирэх эсэх *</label>
-        <select id="attendance" name="attendance" onchange="updatePeople()" required>
-          <option value="">Сонгоно уу</option><option value="Ирнэ">Хүрэлцэн ирнэ</option><option value="Ирэхгүй">Хүрэлцэн ирэхгүй</option>
-        </select>
-      </div>
-      <div class="field" id="peopleField">
-        <label for="people">Хүний тоо</label>
-        <select id="people" name="people">
-          <option value="1">1 хүн</option><option value="2">2 хүн</option><option value="3">3 хүн</option><option value="4">4 хүн</option><option value="5">5 хүн</option><option value="6">6 хүн</option><option value="7">7 хүн</option><option value="8">8 хүн</option><option value="9">9 хүн</option><option value="10">10 хүн</option>
-        </select>
-      </div>
-      <div class="field"><label for="note">Нэмэлт тэмдэглэл</label><textarea id="note" name="note" placeholder="Тэмдэглэл бичих..."></textarea></div>
-      <button class="submit-btn" id="submitBtn" type="submit">✓ БҮРТГҮҮЛЭХ</button>
-      <div class="message" id="formMessage" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-  <div class="footer">✨ Хамтдаа инээж, хамтдаа баярлая ✨<br>ГЭГЭЭН ҮДЭШ 2027</div>
+
+  <form id="rsvpForm" onsubmit="submitForm(event)">
+   <div class="field">
+    <label for="name">Овог, нэр *</label>
+    <input id="name" name="name" type="text" placeholder="Овог нэрээ бичнэ үү" required>
+   </div>
+
+   <div class="field">
+    <label for="phone">Утасны дугаар</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Утасны дугаар">
+   </div>
+
+   <div class="field">
+    <label for="attendance">Ирэх эсэх *</label>
+    <select id="attendance" name="attendance" onchange="updatePeople()" required>
+     <option value="">Сонгоно уу</option>
+     <option value="Ирнэ">Хүрэлцэн ирнэ</option>
+     <option value="Ирэхгүй">Хүрэлцэн ирэхгүй</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="note">Нэмэлт тэмдэглэл</label>
+    <textarea id="note" name="note" placeholder="Тэмдэглэл бичих..."></textarea>
+   </div>
+
+   <button class="submit-btn" id="submitBtn" type="submit">✓ БҮРТГҮҮЛЭХ</button>
+   <div class="message" id="formMessage" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+
+ <div class="footer">
+  ✨ Хамтдаа инээж, хамтдаа баярлая ✨<br>
+  ГЭГЭЭН ҮДЭШ 2027
+ </div>
 </main>
+
+<!-- Баярын хөтөлбөр -->
 <div class="modal" id="programModal" onclick="closeOutside(event)">
-  <div class="modal-content">
-    <h2>🎉 БАЯРЫН ХӨТӨЛБӨР</h2><div class="gold-line"></div>
-    <div class="program-item"><strong>17:00-18:00</strong><span>ЗОЧДЫГ УГТАХ</span></div>
-    <div class="program-item"><strong>18:10</strong><span>БАЯРЫН НЭЭЛТ</span></div>
-    <div class="program-item"><strong>19:00</strong><span>УРЛАГИЙН ТОГЛОЛТ</span></div>
-    <div class="program-item"><strong>19:30</strong><span>БАЯРЫН ЗООГ</span></div>
-    <div class="program-item"><strong>20:00</strong><span>ШАГНАЛ ГАРДУУЛАХ ЁСЛОЛ</span></div>
-    <div class="program-item"><strong>21:00-22:00</strong><span>ХӨГЖӨӨНТ ХӨТӨЛБӨР</span></div>
-    <div class="program-item"><strong>23:00</strong><span>ҮДШИЙН ЦЭНГҮҮН</span></div>
-    <button class="btn gold close-btn" onclick="closeProgram()">ХААХ</button>
+ <div class="modal-content">
+  <h2>🎉 БАЯРЫН ХӨТӨЛБӨР</h2>
+  <div class="gold-line"></div>
+
+  <div class="program-list">
+
+   <div class="program-item">
+    <div class="program-time">17:30–18:00</div>
+    <div class="program-info">
+     <strong>ЗОЧДЫГ УГТАХ</strong>
+     <p>• Зочдыг хүлээн авах<br>
+     • Дурсгалын зураг авахуулах<br>
+     • Угталтын хөгжим</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">18:10</div>
+    <div class="program-info">
+     <strong>БАЯРЫН НЭЭЛТ</strong>
+     <p>• Хөтлөгчийн мэндчилгээ<br>
+     • Баярын үйл ажиллагааг нээж, Засаг дарга мэндчилгээ дэвшүүлэх</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">19:00</div>
+    <div class="program-info">
+     <strong>УРЛАГИЙН ТОГЛОЛТ</strong>
+     <p>• Бүжиг, дуу<br>
+     • Урлагийн үзүүлбэрүүд</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">19:30</div>
+    <div class="program-info">
+     <strong>БАЯРЫН ЗООГ</strong>
+     <p>• Баярын зоог<br>
+     • Видео бичлэг</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">20:00</div>
+    <div class="program-info">
+     <strong>ШАГНАЛ ГАРДУУЛАХ ЁСЛОЛ</strong>
+     <p>• Ажил үйлсээрээ манлайлсан албан хаагчдыг шагнаж урамшуулах<br>
+     • Хүндэтгэлийн мөч, дурсгалын зураг</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">21:00–22:00</div>
+    <div class="program-info">
+     <strong>ХӨГЖӨӨНТ ХӨТӨЛБӨР</strong>
+     <p>• Азын сугалаа<br>
+     • Хамт олны бүжиг<br>
+     • Видео бичлэг</p>
+    </div>
+   </div>
+
+   <div class="program-item">
+    <div class="program-time">23:00–00:00</div>
+    <div class="program-info">
+     <strong>ҮДШИЙН ЦЭНГҮҮН</strong>
+     <p>• Чөлөөт бүжиг, дуу<br>
+     • Баярын үдшийг дурсамж дүүрэн өнгөрүүлэх</p>
+    </div>
+   </div>
+
   </div>
+
+  <button class="btn gold close-btn" onclick="closeProgram()">ХААХ</button>
+ </div>
 </div>
+
 <script>
 const MAPS_URL="https://maps.app.goo.gl/5ydZ1f5uR5mnuqoW7";
 const WEB_APP_URL="https://script.google.com/macros/s/AKfycbwirn0CtuMMEb1D8WY1oKLs-IYNBzfyKr0a-u4uwr09HT3Jqgll1ri8qd2nh7gj_sJ2/exec";
+
 const playlist=[
-{name:"Wham! - Last Christmas",url:"https://raw.githubusercontent.com/bazobzt02-stack/gala-music/main/Wham!%20-%20Last%20Christmas%20(Lyrics).mp3"},
-{name:"Hurd - Shine Jil",url:"https://github.com/bazobzt02-stack/gala-music/raw/e2606801718005594b3d43b0fe57991075f80a86/Hurd%20-%20Shine%20Jil%20(Official%20Music%20Video).mp3"},
-{name:"Jargaltai shine jil ",url:"https://github.com/bazobzt02-stack/gala-music/raw/refs/heads/main/G.Myagmarsuren%20&%20Amarjargal%20-Jargaltai%20shine%20jil.mp3"},
+ {
+  name:"Wham! - Last Christmas",
+  url:"https://raw.githubusercontent.com/bazobzt02-stack/gala-music/main/Wham!%20-%20Last%20Christmas%20(Lyrics).mp3"
+ },
+ {
+  name:"Hurd - Shine Jil",
+  url:"https://raw.githubusercontent.com/bazobzt02-stack/gala-music/main/Hurd%20-%20Shine%20Jil%20(Official%20Music%20Video).mp3"
+ },
+ {
+  name:"Jargaltai shine jil",
+  url:"https://raw.githubusercontent.com/bazobzt02-stack/gala-music/main/G.Myagmarsuren%20%26%20Amarjargal%20-Jargaltai%20shine%20jil.mp3"
+ }
 ];
-let currentTrack=0,musicLoading=false,resumeMusicAfterVideo=false;
+
+let currentTrack=0;
+let musicLoading=false;
+let resumeMusicAfterVideo=false;
+
 const music=document.getElementById("galaMusic");
 const musicBtn=document.getElementById("musicBtn");
 const playerToggle=document.getElementById("playerToggle");
 const musicStatus=document.getElementById("musicStatus");
 const trackSelect=document.getElementById("trackSelect");
-const galaVideo=document.querySelector(".video-frame video");
+const galaVideo=document.getElementById("galaVideo");
 
 galaVideo.addEventListener("play",()=>{
-  resumeMusicAfterVideo=!music.paused;
-  if(resumeMusicAfterVideo)music.pause();
+ resumeMusicAfterVideo=!music.paused;
+ if(resumeMusicAfterVideo)music.pause();
 });
+
 galaVideo.addEventListener("ended",()=>{
-  if(resumeMusicAfterVideo){resumeMusicAfterVideo=false;playTrack();}
+ if(resumeMusicAfterVideo){
+  resumeMusicAfterVideo=false;
+  playTrack();
+ }
 });
+
 music.volume=0.6;
+
 playlist.forEach((track,index)=>{
-  const option=document.createElement("option");
-  option.value=index;option.textContent=(index+1)+". "+track.name;trackSelect.appendChild(option);
+ const option=document.createElement("option");
+ option.value=index;
+ option.textContent=(index+1)+". "+track.name;
+ trackSelect.appendChild(option);
 });
+
 function loadTrack(index){
-  currentTrack=(index+playlist.length)%playlist.length;
-  music.pause();music.src=playlist[currentTrack].url;music.load();trackSelect.value=String(currentTrack);
-  musicStatus.textContent="🎵 "+playlist[currentTrack].name;
+ currentTrack=(index+playlist.length)%playlist.length;
+ music.pause();
+ music.src=playlist[currentTrack].url;
+ music.load();
+ trackSelect.value=String(currentTrack);
+ musicStatus.textContent="🎵 "+playlist[currentTrack].name;
 }
+
 async function playTrack(){
-  if(musicLoading)return;
-  musicLoading=true;musicBtn.disabled=true;playerToggle.disabled=true;
-  musicBtn.textContent="⏳ АЧААЛЖ БАЙНА...";playerToggle.textContent="⏳ АЧААЛЖ БАЙНА...";
-  try{
-    if(!music.src)loadTrack(currentTrack);
-    await music.play();
-    musicStatus.textContent="♫ Одоо тоглож байна: "+playlist[currentTrack].name;
-    musicBtn.textContent="⏸ ХӨГЖИМ ЗОГСООХ";playerToggle.textContent="⏸ ЗОГСООХ";
-  }catch(err){
-    console.error("Audio playback error:",err);
-    musicStatus.textContent="Дуу тоглосонгүй. MP3 холбоосыг шалгана уу.";
-    musicBtn.textContent="🎵 ХӨГЖИМ АСААХ";playerToggle.textContent="▶ ДАХИН ОРОЛДОХ";
-  }finally{musicLoading=false;musicBtn.disabled=false;playerToggle.disabled=false;}
+ if(musicLoading)return;
+
+ musicLoading=true;
+ musicBtn.disabled=true;
+ playerToggle.disabled=true;
+ musicBtn.textContent="⏳ АЧААЛЖ БАЙНА...";
+ playerToggle.textContent="⏳ АЧААЛЖ БАЙНА...";
+
+ try{
+  if(!music.src)loadTrack(currentTrack);
+  await music.play();
+  musicStatus.textContent="♫ Одоо тоглож байна: "+playlist[currentTrack].name;
+  musicBtn.textContent="⏸ ХӨГЖИМ ЗОГСООХ";
+  playerToggle.textContent="⏸ ЗОГСООХ";
+ }catch(err){
+  console.error("Audio playback error:",err);
+  musicStatus.textContent="Дуу тоглосонгүй. MP3 холбоосыг шалгана уу.";
+  musicBtn.textContent="🎵 ХӨГЖИМ АСААХ";
+  playerToggle.textContent="▶ ДАХИН ОРОЛДОХ";
+ }finally{
+  musicLoading=false;
+  musicBtn.disabled=false;
+  playerToggle.disabled=false;
+ }
 }
+
 function toggleMusic(){
-  if(music.paused){if(!music.src)loadTrack(currentTrack);playTrack();}
-  else music.pause();
+ if(music.paused){
+  if(!music.src)loadTrack(currentTrack);
+  playTrack();
+ }else{
+  music.pause();
+ }
 }
-function selectTrack(value){const wasPlaying=!music.paused;loadTrack(Number(value));if(wasPlaying)playTrack();}
-function nextTrack(){loadTrack(currentTrack+1);playTrack();}
-function previousTrack(){loadTrack(currentTrack-1);playTrack();}
-function changeVolume(value){music.volume=Number(value);}
+
+function selectTrack(value){
+ const wasPlaying=!music.paused;
+ loadTrack(Number(value));
+ if(wasPlaying)playTrack();
+}
+
+function nextTrack(){
+ loadTrack(currentTrack+1);
+ playTrack();
+}
+
+function previousTrack(){
+ loadTrack(currentTrack-1);
+ playTrack();
+}
+
+function changeVolume(value){
+ music.volume=Number(value);
+}
+
 music.addEventListener("ended",nextTrack);
-music.addEventListener("play",()=>{musicBtn.textContent="⏸ ХӨГЖИМ ЗОГСООХ";playerToggle.textContent="⏸ ЗОГСООХ";});
-music.addEventListener("pause",()=>{musicBtn.textContent="🎵 ХӨГЖИМ АСААХ";playerToggle.textContent="▶ ТОГЛУУЛАХ";});
-music.addEventListener("error",()=>{musicStatus.textContent="Аудио файлыг уншиж чадсангүй. Файлын холбоосыг шалгана уу.";});
-function openInvitation(){document.getElementById("welcome").classList.add("hidden");if(!music.src)loadTrack(currentTrack);playTrack();}
-function openMaps(){window.open(MAPS_URL,"_blank","noopener");}
-function openProgram(){document.getElementById("programModal").classList.add("show");}
-function closeProgram(){document.getElementById("programModal").classList.remove("show");}
-function closeOutside(e){if(e.target.id==="programModal")closeProgram();}
+
+music.addEventListener("play",()=>{
+ musicBtn.textContent="⏸ ХӨГЖИМ ЗОГСООХ";
+ playerToggle.textContent="⏸ ЗОГСООХ";
+});
+
+music.addEventListener("pause",()=>{
+ musicBtn.textContent="🎵 ХӨГЖИМ АСААХ";
+ playerToggle.textContent="▶ ТОГЛУУЛАХ";
+});
+
+music.addEventListener("error",()=>{
+ musicStatus.textContent="Аудио файлыг уншиж чадсангүй. Файлын холбоосыг шалгана уу.";
+});
+
+function openInvitation(){
+ document.getElementById("welcome").classList.add("hidden");
+ if(!music.src)loadTrack(currentTrack);
+ playTrack();
+}
+
+function openMaps(){
+ window.open(MAPS_URL,"_blank","noopener");
+}
+
+function openProgram(){
+ document.getElementById("programModal").classList.add("show");
+}
+
+function closeProgram(){
+ document.getElementById("programModal").classList.remove("show");
+}
+
+function closeOutside(e){
+ if(e.target.id==="programModal")closeProgram();
+}
+
 function updateCountdown(){
-  const target=new Date("2026-12-28T18:00:00+08:00").getTime();let d=target-Date.now();
-  if(d<=0){["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");return;}
-  const days=Math.floor(d/86400000);d%=86400000;
-  const hours=Math.floor(d/3600000);d%=3600000;
-  const minutes=Math.floor(d/60000);const seconds=Math.floor(d%60000/1000);
-  document.getElementById("days").textContent=String(days).padStart(2,"0");
-  document.getElementById("hours").textContent=String(hours).padStart(2,"0");
-  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
-  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
-}
-updateCountdown();setInterval(updateCountdown,1000);
-updatePeople();
-function updatePeople(){
-  const attendance=document.getElementById("attendance").value;
-  document.getElementById("peopleField").classList.toggle("hidden",attendance==="Ирэхгүй");
-}
+ const target=new Date("2026-12-28T18:00:00+08:00").getTime();
+ let d=target-Date.now();
 
-// Ирцийн бүртгэл: GAS Web App руу POST илгээнэ.
-// no-cors үед browser серверийн response-г уншихгүй тул илгээгдсэн гэж л мэдээлнэ.
-function submitForm(e){
-  e.preventDefault();
-  const form=document.getElementById("rsvpForm");
-  const btn=document.getElementById("submitBtn");
-  const msg=document.getElementById("formMessage");
-  const data={
-    name:document.getElementById("name").value.trim(),
-    phone:document.getElementById("phone").value.trim(),
-    attendance:document.getElementById("attendance").value,
-    people:document.getElementById("attendance").value==="Ирэхгүй" ? "0" : document.getElementById("people").value,
-    note:document.getElementById("note").value.trim()
-  };
-  if(!data.name||!data.attendance){
-    msg.style.color="#a9dfff";msg.textContent="Овог нэр болон ирэх эсэхээ бөглөнө үү.";return;
-  }
-  btn.disabled=true;btn.textContent="БҮРТГЭЖ БАЙНА...";
-  msg.style.color="#d5f3ff";msg.textContent="Түр хүлээнэ үү...";
-  const finish=(message)=>{
-    msg.style.color="#b9f2e6";msg.textContent=message;
-    form.reset();updatePeople();btn.disabled=false;btn.textContent="✓ БҮРТГҮҮЛЭХ";
-  };
-  const fail=(message)=>{
-    msg.style.color="#a9dfff";msg.textContent=message;
-    btn.disabled=false;btn.textContent="✓ БҮРТГҮҮЛЭХ";
-  };
-
-  if(typeof google!=="undefined"&&google.script&&google.script.run){
-    google.script.run
-      .withSuccessHandler(r=>finish(r||"Амжилттай бүртгэгдлээ. Баярлалаа!"))
-      .withFailureHandler(err=>fail(err&&err.message?err.message:"Алдаа гарлаа. Дахин оролдоно уу."))
-      .submitRsvp(data);
-    return;
-  }
-
-  fetch(WEB_APP_URL,{
-    method:"POST",
-    mode:"no-cors",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(data)
-  }).then(()=>{
-    finish("Хүсэлт илгээгдлээ. Баярлалаа! Бүртгэл Sheets-д орсныг шалгана уу.");
-  }).catch(err=>{
-    console.error("RSVP submit error:",err);
-    fail("Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.");
+ if(d<=0){
+  ["days","hours","minutes","seconds"].forEach(id=>{
+   document.getElementById(id).textContent="00";
   });
+  return;
+ }
+
+ const days=Math.floor(d/86400000);
+ d%=86400000;
+ const hours=Math.floor(d/3600000);
+ d%=3600000;
+ const minutes=Math.floor(d/60000);
+ const seconds=Math.floor(d%60000/1000);
+
+ document.getElementById("days").textContent=String(days).padStart(2,"0");
+ document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
 }
 
-/* Хөнгөн цасны хөдөлгөөн: 30 FPS, цөөн ширхэг, tab далд үед зогсоно */
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+updatePeople();
+
+function updatePeople(){
+ const attendance=document.getElementById("attendance").value;
+ document.getElementById("peopleField").classList.toggle("hidden",attendance==="Ирэхгүй");
+}
+
+/* Ирцийн бүртгэл */
+function submitForm(e){
+ e.preventDefault();
+
+ const form=document.getElementById("rsvpForm");
+ const btn=document.getElementById("submitBtn");
+ const msg=document.getElementById("formMessage");
+
+ const data={
+  name:document.getElementById("name").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  attendance:document.getElementById("attendance").value,
+  people:document.getElementById("attendance").value==="Ирэхгүй"
+   ? "0"
+   : document.getElementById("people").value,
+  note:document.getElementById("note").value.trim()
+ };
+
+ if(!data.name||!data.attendance){
+  msg.style.color="#a9dfff";
+  msg.textContent="Овог нэр болон ирэх эсэхээ бөглөнө үү.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="БҮРТГЭЖ БАЙНА...";
+ msg.style.color="#d5f3ff";
+ msg.textContent="Түр хүлээнэ үү...";
+
+ const finish=(message)=>{
+  msg.style.color="#b9f2e6";
+  msg.textContent=message;
+  form.reset();
+  updatePeople();
+  btn.disabled=false;
+  btn.textContent="✓ БҮРТГҮҮЛЭХ";
+ };
+
+ const fail=(message)=>{
+  msg.style.color="#a9dfff";
+  msg.textContent=message;
+  btn.disabled=false;
+  btn.textContent="✓ БҮРТГҮҮЛЭХ";
+ };
+
+ if(typeof google!=="undefined"&&google.script&&google.script.run){
+  google.script.run
+   .withSuccessHandler(r=>finish(r||"Амжилттай бүртгэгдлээ. Баярлалаа!"))
+   .withFailureHandler(err=>fail(err&&err.message?err.message:"Алдаа гарлаа. Дахин оролдоно уу."))
+   .submitRsvp(data);
+  return;
+ }
+
+ fetch(WEB_APP_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(data)
+ }).then(()=>{
+  finish("Хүсэлт илгээгдлээ. Баярлалаа!");
+ }).catch(err=>{
+  console.error("RSVP submit error:",err);
+  fail("Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.");
+ });
+}
+
+/* Хөнгөн цасны хөдөлгөөн */
 (function(){
-  const canvas=document.getElementById("snowCanvas");
-  const ctx=canvas && canvas.getContext ? canvas.getContext("2d",{alpha:true}) : null;
-  if(!canvas || !ctx) return;
-  let w=0,h=0,flakes=[],rafId=0,lastFrame=0;
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const frameInterval=1000/30;
-  function resize(){
-    const dpr=Math.min(window.devicePixelRatio||1,1.25);
-    w=window.innerWidth;h=window.innerHeight;
-    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const mobile=w<=600;
-    const count=mobile?7:13;
-    flakes=Array.from({length:count},()=>({
-      x:Math.random()*w,y:Math.random()*h,r:2.2+Math.random()*2.8,
-      speed:0.35+Math.random()*0.55,drift:(Math.random()-0.5)*0.28,
-      alpha:0.45+Math.random()*0.4,rotation:Math.random()*Math.PI,
-      spin:(Math.random()-0.5)*0.008
-    }));
-    ctx.clearRect(0,0,w,h);
+ const canvas=document.getElementById("snowCanvas");
+ const ctx=canvas&&canvas.getContext
+  ?canvas.getContext("2d",{alpha:true})
+  :null;
+
+ if(!canvas||!ctx)return;
+
+ let w=0,h=0,flakes=[],rafId=0,lastFrame=0;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const frameInterval=1000/30;
+
+ function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.25);
+  w=window.innerWidth;
+  h=window.innerHeight;
+
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const count=w<=600?7:13;
+
+  flakes=Array.from({length:count},()=>({
+   x:Math.random()*w,
+   y:Math.random()*h,
+   r:2.2+Math.random()*2.8,
+   speed:0.35+Math.random()*0.55,
+   drift:(Math.random()-0.5)*0.28,
+   alpha:0.45+Math.random()*0.4,
+   rotation:Math.random()*Math.PI,
+   spin:(Math.random()-0.5)*0.008
+  }));
+
+  ctx.clearRect(0,0,w,h);
+ }
+
+ function drawSnowflake(f){
+  ctx.save();
+  ctx.translate(f.x,f.y);
+  ctx.rotate(f.rotation);
+  ctx.strokeStyle="rgba(235,250,255,"+f.alpha+")";
+  ctx.lineWidth=0.8;
+  ctx.lineCap="round";
+
+  for(let arm=0;arm<6;arm++){
+   ctx.rotate(Math.PI/3);
+   ctx.beginPath();
+   ctx.moveTo(0,0);
+   ctx.lineTo(0,-f.r*1.8);
+   ctx.stroke();
   }
-  function drawSnowflake(f){
-    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rotation);
-    ctx.strokeStyle="rgba(235,250,255,"+f.alpha+")";
-    ctx.lineWidth=0.8;ctx.lineCap="round";
-    for(let arm=0;arm<6;arm++){
-      ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-f.r*1.8);ctx.stroke();
-    }
-    ctx.restore();
+
+  ctx.restore();
+ }
+
+ function animate(time){
+  rafId=0;
+  if(document.hidden||reduced)return;
+
+  if(time-lastFrame<frameInterval){
+   rafId=requestAnimationFrame(animate);
+   return;
   }
-  function animate(time){
-    rafId=0;
-    if(document.hidden || reduced)return;
-    if(time-lastFrame<frameInterval){rafId=requestAnimationFrame(animate);return;}
-    lastFrame=time;
-    ctx.clearRect(0,0,w,h);
-    for(const f of flakes){
-      drawSnowflake(f);
-      f.y+=f.speed;f.x+=f.drift+Math.sin(time/1800+f.y/120)*0.12;
-      f.rotation+=f.spin;
-      if(f.y>h+8){f.y=-8;f.x=Math.random()*w;}
-      if(f.x>w+8)f.x=-8;if(f.x<-8)f.x=w+8;
-    }
-    rafId=requestAnimationFrame(animate);
+
+  lastFrame=time;
+  ctx.clearRect(0,0,w,h);
+
+  for(const f of flakes){
+   drawSnowflake(f);
+   f.y+=f.speed;
+   f.x+=f.drift+Math.sin(time/1800+f.y/120)*0.12;
+   f.rotation+=f.spin;
+
+   if(f.y>h+8){
+    f.y=-8;
+    f.x=Math.random()*w;
+   }
+   if(f.x>w+8)f.x=-8;
+   if(f.x<-8)f.x=w+8;
   }
-  function start(){if(!reduced&&!document.hidden&&!rafId){lastFrame=0;rafId=requestAnimationFrame(animate);}}
-  function stop(){if(rafId){cancelAnimationFrame(rafId);rafId=0;}}
-  resize();window.addEventListener("resize",resize,{passive:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
-  start();
+
+  rafId=requestAnimationFrame(animate);
+ }
+
+ function start(){
+  if(!reduced&&!document.hidden&&!rafId){
+   lastFrame=0;
+   rafId=requestAnimationFrame(animate);
+  }
+ }
+
+ function stop(){
+  if(rafId){
+   cancelAnimationFrame(rafId);
+   rafId=0;
+  }
+ }
+
+ resize();
+ window.addEventListener("resize",resize,{passive:true});
+
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden)stop();
+  else start();
+ });
+
+ start();
 })();
 </script>
+
 </body>
 </html>
