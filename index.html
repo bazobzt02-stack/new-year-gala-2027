@@ -248,6 +248,67 @@ h1{
  .playlist-controls button{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.ornament{animation:none!important}}
+/* ===== Шинэчилсэн фон: мөсөн цэнхэр туяатай, цэвэр тансаг өнгө ===== */
+body{
+ background-color:#102b4c;
+ background-image:
+  radial-gradient(ellipse at 50% 7%,rgba(218,239,255,.48) 0%,rgba(123,183,220,.22) 23%,transparent 49%),
+  radial-gradient(ellipse at 8% 42%,rgba(65,139,190,.48) 0%,transparent 43%),
+  radial-gradient(ellipse at 92% 72%,rgba(105,157,194,.34) 0%,transparent 42%),
+  radial-gradient(ellipse at 50% 100%,rgba(13,61,103,.72) 0%,transparent 58%),
+  linear-gradient(135deg,#173b61 0%,#285f86 28%,#397b9c 52%,#245779 76%,#102d50 100%);
+ background-attachment:fixed;
+}
+.page{
+ background:linear-gradient(145deg,rgba(17,48,77,.91),rgba(8,29,53,.94));
+ border-color:rgba(239,211,148,.88);
+ box-shadow:0 18px 48px rgba(1,12,28,.42),0 0 32px rgba(196,224,244,.13),inset 0 1px 0 rgba(255,255,255,.10);
+ backdrop-filter:blur(8px);
+}
+.welcome{
+ background:
+  radial-gradient(ellipse at 50% 20%,rgba(210,235,250,.42),transparent 48%),
+  radial-gradient(ellipse at 12% 85%,rgba(70,137,183,.35),transparent 44%),
+  linear-gradient(135deg,#173b61,#2b678b 52%,#102d50);
+}
+.welcome-card{
+ background:linear-gradient(145deg,rgba(23,62,94,.94),rgba(8,31,56,.96));
+ box-shadow:0 18px 55px rgba(1,12,28,.42),0 0 26px rgba(222,239,250,.12);
+}
+.modal{background:rgba(4,18,34,.91)}
+.modal-content{background:linear-gradient(145deg,#183f63,#0a2746)}
+.time-box,.playlist-box,.form-wrap{
+ background:rgba(5,24,44,.55);
+}
+.video-frame{background:#071a2d}
+@media(max-width:600px){
+ body{background-attachment:scroll}
+}
+
+
+/* Үйлдлийн товчнуудын өнгийг илүү цэвэрхэн, тансаг болгов — үндсэн фон хэвээр */
+.btn,.playlist-controls button{
+  color:#fff8e8;
+  border:1px solid rgba(244,223,170,.78);
+  background:linear-gradient(135deg,rgba(48,105,132,.96),rgba(25,67,96,.98));
+  box-shadow:0 3px 12px rgba(2,15,28,.22),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.btn:hover,.playlist-controls button:hover{
+  background:linear-gradient(135deg,#477f99,#285b78);
+  border-color:#f4dfaa;
+  box-shadow:0 5px 16px rgba(3,18,32,.3),0 0 10px rgba(244,223,170,.16);
+}
+.btn.gold,.submit-btn{
+  color:#24364a;
+  border:1px solid #f7e8c4;
+  background:linear-gradient(135deg,#fff0c9 0%,#e5c77f 52%,#c6a45f 100%);
+  box-shadow:0 4px 14px rgba(7,22,37,.25),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn.gold:hover,.submit-btn:hover:not(:disabled){
+  filter:brightness(1.06);
+  box-shadow:0 5px 18px rgba(7,22,37,.3),0 0 12px rgba(244,223,170,.24);
+}
+
 </style>
 <style>
 
@@ -269,6 +330,55 @@ body{
 }
 
 </style>
+
+<style>
+/* Шинэ өвлийн орчны фон: өнгөний градиент биш, цастай шөнийн тайз мэт */
+html{background:#dcecf3}
+body{
+  position:relative;isolation:isolate;
+  background:transparent!important;
+  color:#f8f5ec;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 23%,rgba(255,244,211,.82) 0%,rgba(255,244,211,.22) 17%,transparent 37%),
+    radial-gradient(ellipse at 17% 28%,rgba(117,190,211,.62),transparent 34%),
+    radial-gradient(ellipse at 82% 24%,rgba(104,167,199,.58),transparent 35%),
+    linear-gradient(180deg,#315a79 0%,#638da6 37%,#a9cbd8 67%,#e6edf0 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.98) 0 11%,transparent 42%),
+    radial-gradient(ellipse at 0% 100%,#edf5f6 0 17%,transparent 43%),
+    radial-gradient(ellipse at 100% 100%,#e4eff2 0 18%,transparent 44%),
+    linear-gradient(180deg,transparent 0 67%,rgba(238,246,248,.12) 76%,rgba(242,248,249,.88) 100%);
+}
+/* Хуудасны төв хэсэгт текст уншихад тод, харин гаднах орчин цэлмэг */
+.page{
+  background:linear-gradient(155deg,rgba(12,39,62,.94),rgba(9,31,51,.96));
+  border-color:rgba(230,198,126,.92);
+  box-shadow:0 18px 48px rgba(8,27,42,.28),0 0 35px rgba(255,238,190,.18),inset 0 0 26px rgba(255,255,255,.035);
+}
+/* Хоёр захад нарс модны бараан силуэт мэт давхарга */
+body .sparkle{color:#fff2c9;text-shadow:0 0 9px #fff2c9}
+@media(max-width:600px){
+  body::before{background-position:center}
+  .page{background:linear-gradient(155deg,rgba(12,39,62,.96),rgba(9,31,51,.97))}
+}
+</style>
+
+<style>
+/* Нэг жигд үндсэн өнгө: гол хуудас болон доторх хэсгүүд өнгөгүй/тунгалаг үлдэхгүй */
+:root{--unified-blue:#285674;--unified-blue-deep:#214b68;--unified-blue-soft:#326783;}
+.page{background:linear-gradient(145deg,#326783 0%,#285674 52%,#214b68 100%) !important;}
+.time-box,.playlist-box,.form-wrap,.program-item{background:linear-gradient(145deg,#326783 0%,#285674 100%) !important;}
+.modal-content,.welcome-card{background:linear-gradient(145deg,#326783 0%,#285674 100%) !important;}
+.video-frame{background:#214b68 !important;}
+@media(max-width:600px){.page{background:linear-gradient(145deg,#326783 0%,#285674 52%,#214b68 100%) !important;}}
+</style>
+
 </head>
 
 <body>
